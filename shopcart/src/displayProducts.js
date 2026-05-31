@@ -17,9 +17,22 @@ function DisplayProducts(props) {
 
   return (
     <div>
+      <div className="sort-area">
+        <label>Sort Price By:&nbsp;</label>
+
+        <select value={props.sortPrice} onChange={props.handleSortPrice}>
+          <option value="Normal">Normal</option>
+          <option value="Lowest">Lowest</option>
+          <option value="Highest">Highest</option>
+        </select>
+      </div>
+
       {props.products.map(product => (
         <div className="product" key={product.id}>
-          <h3>{product.desc}</h3>
+          <h3>
+            {product.desc}
+            <span className="product-price"> ${product.price}</span>
+          </h3>
 
           <div className="product-info">
             <img

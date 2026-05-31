@@ -70,6 +70,23 @@
 /* =========================
    PRODUCTS
 ========================= */
+.sort-area {
+  text-align: center;
+  padding: 40px 0 35px;
+  background-color: white;
+  font-size: 14px;
+}
+
+.sort-area label {
+  margin-right: 6px;
+}
+
+.product-price {
+  color: #d94f70;
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 12px;
+}
 
 .product {
   padding: 15px 55px 25px;

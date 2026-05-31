@@ -16,7 +16,8 @@ class App extends Component {
     super(props);
 
     this.state = {
-      products: productsData
+      products: productsData,
+      sortPrice: "Normal"
     };
   }
 
@@ -50,6 +51,26 @@ class App extends Component {
     this.setState({ products });
   };
 
+  handleSortPrice = event => {
+    this.setState({
+      sortPrice: event.target.value
+    });
+  };
+
+  getSortedProducts = () => {
+    const products = [...this.state.products];
+
+    if (this.state.sortPrice === "Lowest") {
+      products.sort((a, b) => a.price - b.price);
+    } else if (this.state.sortPrice === "Highest") {
+      products.sort((a, b) => b.price - a.price);
+    } else {
+      products.sort((a, b) => a.id - b.id);
+    }
+
+    return products;
+  };
+
   render() {
     const totalQuantity = this.state.products
       .map(product => product.quantity)
@@ -66,9 +87,11 @@ class App extends Component {
                 path="/"
                 element={
                   <DisplayProducts
-                    products={this.state.products}
+                    products={this.getSortedProducts()}
                     addQuantity={this.addQuantity}
                     subtractQuantity={this.subtractQuantity}
+                    sortPrice={this.state.sortPrice}
+                    handleSortPrice={this.handleSortPrice}
                   />
                 }
               />
